@@ -31,6 +31,10 @@ function validate(line: string): void {
   if (line.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
   }
+  // One line means one line: no newline or other control characters inside.
+  if (/[\u0000-\u001F\u007F]/.test(line)) {
+    throw new Error("entry must not contain control characters");
+  }
   // Exactly one sentence: one terminal punctuation mark, at the end.
   const terminals = line.match(/[.!?]/g) ?? [];
   if (terminals.length !== 1 || !/[.!?]$/.test(line)) {
